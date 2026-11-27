@@ -306,6 +306,12 @@ build-lake:
 build-collection:
     podman build -t localhost/vdc-collection -f ETL/dockerfile.collect .
 
+[doc("refresh the EIA API v2 catalog files (api_tree.json, api_data_types.json); ~3 min")]
+[group("ETL Pipeline")]
+[working-directory("backend")]
+eia-catalog *args:
+    uv run python data_collection/eia/eia_catalog.py {{ args }}
+
 [doc("Collect the data for a specified year and add to lake.RAW tables (optionally pass only= to run a single scraper)")]
 [group("ETL Pipeline")]
 [working-directory("backend")]
