@@ -1,3 +1,4 @@
+from anyio import Path
 import requests
 import pandas
 import os
@@ -7,10 +8,10 @@ import json
 logger = logging.getLogger(__name__)
 EIA_API_KEY = os.getenv("EIA_API_KEY")
 BASE_URL = "https://api.eia.gov/v2/"
-
+DATA_TYPES_PATH = Path(__file__).parent / "api_data_types.json"
 
 def load_metadata():
-    with open("api_data_types.json") as f:
+    with open(DATA_TYPES_PATH) as f:
         return json.load(f)
 
 def get_endpoint_meta(endpoint : str) -> dict:
